@@ -1,0 +1,11 @@
+on: {push: {branches: [main]}}
+permissions: {contents: read, pages: write, id-token: write}
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - run: mkdir s && echo wf > s/index.html
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with: {path: s}
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
